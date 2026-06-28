@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Flame, ShieldCheck, Users, Sparkles } from "lucide-react";
-import building from "@/assets/building.asset.json";
-import lobby from "@/assets/lobby.asset.json";
+import building from "@/assets/building.jpeg";
+import lobby from "@/assets/lobby.jpeg";
 
 const stats = [
   { icon: Users, label: "Active Members", value: "1.2K+" },
@@ -24,12 +24,12 @@ export function About() {
           >
             <div className="grid grid-cols-2 gap-4">
               <img
-                src={building.url}
+                src={building}
                 alt="Physiques Gym Building"
                 className="aspect-[3/4] w-full rounded-2xl object-cover ring-1 ring-border"
               />
               <img
-                src={lobby.url}
+                src={lobby}
                 alt="Physiques Gym Interior"
                 className="mt-10 aspect-[3/4] w-full rounded-2xl object-cover ring-1 ring-border"
               />
@@ -56,19 +56,15 @@ export function About() {
               <span className="text-neon">It's a lifestyle.</span>
             </h2>
             <p className="mt-5 text-muted-foreground">
-              Physiques is Johar Town's destination for serious training. From
-              free weights and CrossFit to sauna and steam recovery, every inch
-              of the floor is built around your transformation. Our certified
-              coaches design programs around your body, lifestyle, and goals —
-              no cookie-cutter plans, ever.
+              Physiques is Johar Town's destination for serious training. From free weights and
+              CrossFit to sauna and steam recovery, every inch of the floor is built around your
+              transformation. Our certified coaches design programs around your body, lifestyle, and
+              goals — no cookie-cutter plans, ever.
             </p>
 
             <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
               {stats.map((s) => (
-                <div
-                  key={s.label}
-                  className="rounded-xl border border-border bg-surface p-4"
-                >
+                <div key={s.label} className="rounded-xl border border-border bg-surface p-4">
                   <s.icon className="h-5 w-5 text-neon" />
                   <div className="mt-3 font-display text-2xl">{s.value}</div>
                   <div className="text-xs text-muted-foreground">{s.label}</div>

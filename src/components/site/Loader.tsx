@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import logo from "@/assets/logo.asset.json";
+import logo from "@/assets/logo.jpg";
 
 export function Loader() {
   const [show, setShow] = useState(true);
@@ -64,7 +64,7 @@ export function Loader() {
                 transition={{ duration: 1.6, repeat: Infinity }}
               />
               <img
-                src={logo.url}
+                src={logo}
                 alt="Physiques"
                 className="relative h-24 w-24 rounded-full ring-1 ring-neon/50 object-cover"
               />

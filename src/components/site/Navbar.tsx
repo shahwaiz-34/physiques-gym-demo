@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { Menu, X, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import logo from "@/assets/logo.asset.json";
-
+import logo from "@/assets/logo.jpg";
 
 const links = [
   { label: "Home", href: "#home" },
@@ -27,14 +26,16 @@ export function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-background/80 backdrop-blur-xl border-b border-border"
-          : "bg-transparent"
+        scrolled ? "bg-background/80 backdrop-blur-xl border-b border-border" : "bg-transparent"
       }`}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         <a href="#home" className="flex items-center gap-2.5">
-          <img src={logo.url} alt="Physiques" className="h-10 w-10 rounded-full object-cover ring-1 ring-neon/30" />
+          <img
+            src={logo}
+            alt="Physiques"
+            className="h-10 w-10 rounded-full object-cover ring-1 ring-neon/30"
+          />
           <span className="font-display text-xl tracking-wide">
             PHYSI<span className="text-neon">QUES</span>
           </span>
@@ -45,7 +46,7 @@ export function Navbar() {
             <li key={l.href}>
               <a
                 href={l.href}
-                className="text-sm text-muted-foreground transition-colors hover:text-neon"
+                className="text-sm font-bold text-muted-foreground transition-colors hover:text-neon"
               >
                 {l.label}
               </a>
@@ -57,7 +58,9 @@ export function Navbar() {
           href="#contact"
           onClick={(e) => {
             e.preventDefault();
-            document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
+            document
+              .getElementById("contact")
+              ?.scrollIntoView({ behavior: "smooth", block: "start" });
           }}
           className="group hidden items-center gap-2 rounded-full bg-neon px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-neon transition hover:brightness-110 lg:inline-flex"
         >
@@ -100,7 +103,9 @@ export function Navbar() {
                   onClick={(e) => {
                     e.preventDefault();
                     setOpen(false);
-                    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                    document
+                      .getElementById("contact")
+                      ?.scrollIntoView({ behavior: "smooth", block: "start" });
                   }}
                   className="mt-2 flex items-center justify-center gap-2 rounded-full bg-neon px-5 py-3 text-sm font-semibold text-primary-foreground"
                 >

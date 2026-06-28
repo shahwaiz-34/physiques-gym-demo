@@ -1,11 +1,15 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Sunrise, Users, Wind } from "lucide-react";
-import rooftop from "@/assets/rooftop.asset.json";
+import rooftop from "@/assets/rooftop.assets.jpeg";
 
 const perks = [
   { icon: Sunrise, title: "Open-air sessions", desc: "Rooftop classes under the Lahore sky." },
   { icon: Users, title: "Community first", desc: "Train alongside 1,200+ committed members." },
-  { icon: Wind, title: "Functional space", desc: "Mobility, HIIT, and crossfit on a dedicated turf." },
+  {
+    icon: Wind,
+    title: "Functional space",
+    desc: "Mobility, HIIT, and crossfit on a dedicated turf.",
+  },
 ];
 
 export function Community() {
@@ -24,7 +28,7 @@ export function Community() {
           >
             <div className="relative overflow-hidden rounded-3xl border border-neon/30 shadow-neon">
               <img
-                src={rooftop.url}
+                src={rooftop}
                 alt="Physiques members in a rooftop training session at sunset in Johar Town, Lahore"
                 className="aspect-[4/3] w-full object-cover"
                 loading="lazy"
@@ -61,9 +65,8 @@ export function Community() {
               <span className="text-neon text-glow">A movement.</span>
             </h2>
             <p className="mt-4 text-muted-foreground">
-              Weekly rooftop sessions, group conditioning, and a culture that
-              keeps every member accountable. You don't just join Physiques —
-              you join a family that shows up.
+              Weekly rooftop sessions, group conditioning, and a culture that keeps every member
+              accountable. You don't just join Physiques — you join a family that shows up.
             </p>
 
             <ul className="mt-8 space-y-3">

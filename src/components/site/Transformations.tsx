@@ -1,13 +1,13 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Quote, Sparkles, TrendingDown, TrendingUp } from "lucide-react";
 import { useState } from "react";
-import ba1 from "@/assets/ba1.asset.json";
-import ba2 from "@/assets/ba2.asset.json";
-import ba3 from "@/assets/ba3.asset.json";
+import ba1 from "@/assets/ba1.png";
+import ba2 from "@/assets/ba2.jpeg";
+import ba3 from "@/assets/ba3.jpeg";
 
 const items = [
   {
-    img: ba1.url,
+    img: ba1,
     name: "Ahmed K.",
     age: 28,
     duration: "5 months",
@@ -16,7 +16,7 @@ const items = [
     quote: "Dropped 12kg in 5 months and finally feel confident in my own skin.",
   },
   {
-    img: ba3.url,
+    img: ba3,
     name: "Hassan R.",
     age: 32,
     duration: "8 months",
@@ -25,7 +25,7 @@ const items = [
     quote: "Coaches restructured my training and diet. Strongest I've ever been.",
   },
   {
-    img: ba2.url,
+    img: ba2,
     name: "Zain M.",
     age: 24,
     duration: "6 months",
@@ -92,9 +92,7 @@ function ResultCard({ item, i }: { item: (typeof items)[number]; i: number }) {
               hover ? "scale-110 rotate-6 text-neon/40" : ""
             }`}
           />
-          <p className="pr-9 text-sm leading-relaxed text-muted-foreground">
-            "{item.quote}"
-          </p>
+          <p className="pr-9 text-sm leading-relaxed text-muted-foreground">"{item.quote}"</p>
         </div>
       </figcaption>
     </motion.figure>
@@ -125,8 +123,8 @@ export function Transformations() {
             </h2>
           </div>
           <p className="max-w-md text-muted-foreground">
-            Everyday people who committed to the process — and built physiques
-            they're proud of. No filters. No shortcuts.
+            Everyday people who committed to the process — and built physiques they're proud of. No
+            filters. No shortcuts.
           </p>
         </motion.div>
 

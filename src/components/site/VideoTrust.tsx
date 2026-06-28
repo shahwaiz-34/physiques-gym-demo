@@ -1,12 +1,12 @@
 import { motion } from "framer-motion";
 import { Loader2, Pause, Play, ShieldCheck, Sparkles, Users, Volume2, VolumeX } from "lucide-react";
 import { useRef, useState } from "react";
-import v1 from "@/assets/gym-vertical.asset.json";
-import v2 from "@/assets/gym-vertical-2.asset.json";
+import v1 from "@/assets/gym-video-1.mp4";
+import v2 from "@/assets/gym-video-2.mp4";
 
 const reels = [
-  { src: v1.url, label: "Floor Energy" },
-  { src: v2.url, label: "Coaching Session" },
+  { src: v1, label: "Floor Energy" },
+  { src: v2, label: "Coaching Session" },
 ];
 
 const trust = [
@@ -18,6 +18,8 @@ const trust = [
 function Reel({ src, label }: { src: string; label: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
+  // Default to true (muted) to guarantee browsers allow immediate playback,
+  // or false if you want sound on first-tap.
   const [muted, setMuted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [ready, setReady] = useState(false);
@@ -25,22 +27,27 @@ function Reel({ src, label }: { src: string; label: string }) {
   const togglePlay = () => {
     const el = ref.current;
     if (!el) return;
+    
     if (el.paused) {
-      el.muted = false;
-      setMuted(false);
       if (!ready) setLoading(true);
-      el.play().catch(() => setLoading(false));
+      // Removed the forced "el.muted = false" to respect browser policy and user preference
+      el.play().catch((err) => {
+        console.error("Playback failed: ", err);
+        setLoading(false);
+      });
     } else {
       el.pause();
     }
   };
 
   const toggleMute = (e: React.MouseEvent) => {
-    e.stopPropagation();
+    e.stopPropagation(); // Prevents the video from pausing/playing when clicking mute
     const el = ref.current;
     if (!el) return;
-    el.muted = !el.muted;
-    setMuted(el.muted);
+    
+    const nextMuted = !el.muted;
+    el.muted = nextMuted;
+    setMuted(nextMuted);
   };
 
   return (
@@ -48,21 +55,25 @@ function Reel({ src, label }: { src: string; label: string }) {
       <video
         ref={ref}
         src={src}
-        className="h-full w-full object-cover"
+        className="h-full w-full object-cover cursor-pointer"
         playsInline
         loop
+        muted={muted} // Crucial sync fix
         preload="metadata"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onWaiting={() => setLoading(true)}
         onLoadStart={() => setLoading(true)}
-        onCanPlay={() => { setLoading(false); setReady(true); }}
+        onCanPlay={() => {
+          setLoading(false);
+          setReady(true);
+        }}
         onPlaying={() => setLoading(false)}
         onClick={togglePlay}
       />
 
       {/* Label */}
-      <div className="pointer-events-none absolute left-4 top-4">
+      <div className="pointer-events-none absolute left-4 top-4 z-10">
         <span className="rounded-full bg-background/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-neon backdrop-blur ring-1 ring-neon/30">
           {label}
         </span>
@@ -72,23 +83,23 @@ function Reel({ src, label }: { src: string; label: string }) {
       <button
         onClick={toggleMute}
         aria-label={muted ? "Unmute" : "Mute"}
-        className="absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-full bg-background/70 text-neon backdrop-blur ring-1 ring-neon/30 transition hover:bg-neon hover:text-primary-foreground"
+        className="absolute right-4 top-4 z-20 grid h-9 w-9 place-items-center rounded-full bg-background/70 text-neon backdrop-blur ring-1 ring-neon/30 transition hover:bg-neon hover:text-primary-foreground"
       >
         {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
       </button>
 
       {/* Loading spinner */}
       {loading && (
-        <div className="pointer-events-none absolute inset-0 z-[5] grid place-items-center bg-black/40 backdrop-blur-sm">
+        <div className="pointer-events-none absolute inset-0 z-10 grid place-items-center bg-black/40 backdrop-blur-sm">
           <Loader2 className="h-10 w-10 animate-spin text-neon" />
         </div>
       )}
 
-      {/* Play / Pause */}
+      {/* Play / Pause Overlay Button */}
       <button
         onClick={togglePlay}
         aria-label={playing ? "Pause" : "Play"}
-        className={`absolute inset-0 flex items-center justify-center bg-gradient-to-t from-black/60 via-black/10 to-transparent transition ${
+        className={`absolute inset-0 z-0 flex items-center justify-center bg-gradient-to-t from-black/60 via-black/10 to-transparent transition ${
           playing && !loading ? "opacity-0 group-hover:opacity-100" : "opacity-100"
         }`}
       >
@@ -154,8 +165,8 @@ export function VideoTrust() {
               Built different from <span className="text-neon">day one.</span>
             </h3>
             <p className="mt-4 text-muted-foreground">
-              From the equipment to the coaches, every detail is dialed in to
-              get you results — and keep you coming back.
+              From the equipment to the coaches, every detail is dialed in to get you results — and
+              keep you coming back.
             </p>
 
             <ul className="mt-8 space-y-4">
